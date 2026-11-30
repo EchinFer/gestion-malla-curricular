@@ -1,5 +1,8 @@
 const jwt = require('jsonwebtoken');
 
+if (process.env.VERCEL && (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32)) {
+  throw new Error('Configure JWT_SECRET con al menos 32 caracteres en Vercel.');
+}
 const secret = () => process.env.JWT_SECRET || 'dev_secret';
 
 function authenticate(req, res, next) {

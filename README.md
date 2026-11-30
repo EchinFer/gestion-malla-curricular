@@ -58,3 +58,22 @@ malla-curricular/
 - Si cambia el código del frontend, borre la carpeta `frontend/dist` para que el lanzador lo recompile. Para desarrollo: `npm run dev` en `frontend/` (proxy a :3000).
 - Cambie `JWT_SECRET` y las contraseñas de prueba antes de un uso real.
 - El puerto por defecto es 3000 (variable `PORT`).
+
+## Demo web en Vercel
+
+1. Cree una base PostgreSQL **vacía y exclusiva para la demo**, con soporte para `pgcrypto`.
+2. Desde la raíz del repo, ejecute `npm install`. En PowerShell, defina
+   `$env:DATABASE_URL` con la URL de la base y `$env:DEMO_ADMIN_PASSWORD` con una
+   contraseña nueva de al menos 12 caracteres. Ejecute `npm run db:setup` una vez.
+   El script conserva el catálogo de ejemplo y deja únicamente la cuenta `admin`
+   con la contraseña nueva. Comparta esa contraseña solo con el equipo.
+3. Importe este repositorio en Vercel. Use la raíz del repositorio como Root
+   Directory y deje que `vercel.json` defina el build y las rutas.
+4. Configure `DATABASE_URL` y `JWT_SECRET` en Vercel antes de desplegar.
+   Use el endpoint con pool del proveedor para la API si está disponible y
+   un valor aleatorio de al menos 32 caracteres para `JWT_SECRET`.
+   `DEMO_ADMIN_PASSWORD` solo se usa al inicializar la base.
+5. Verifique el login, la recarga directa de `/carreras` y las operaciones
+   de alta, consulta, edición y eliminación en los tres módulos.
+
+El lanzador local sigue usando `backend/.env` y PostgreSQL local.

@@ -8,6 +8,11 @@ const cfg = () => ({
 });
 const dbName = () => process.env.DB_NAME || 'malla_curricular';
 
-const pool = new Pool({ ...cfg(), database: dbName() });
+if (process.env.VERCEL && !process.env.DATABASE_URL) {
+  throw new Error('Configure DATABASE_URL en Vercel.');
+}
+const pool = new Pool(process.env.DATABASE_URL
+  ? { connectionString: process.env.DATABASE_URL, max: 3, connectionTimeoutMillis: 5000 }
+  : { ...cfg(), database: dbName() });
 
 module.exports = { pool, cfg, dbName };

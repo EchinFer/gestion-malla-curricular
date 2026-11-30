@@ -1,0 +1,9 @@
+{
+  "name": "gestion-malla-curricular",
+  "private": true,
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "build": "npm run build --workspace malla-frontend",
+    "db:setup": "node scripts/setup-hosted-db.js"
+  }
+}

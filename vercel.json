@@ -1,0 +1,13 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "frontend/dist",
+  "rewrites": [
+    { "source": "/api/:route+", "destination": "/api/index?__vercel_api_route=:route" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/usuarios", "destination": "/index.html" },
+    { "source": "/carreras", "destination": "/index.html" },
+    { "source": "/materias", "destination": "/index.html" },
+    { "source": "/mallas/:path*", "destination": "/index.html" }
+  ]
+}
