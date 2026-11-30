@@ -1,0 +1,60 @@
+# Software de Gestión de Malla Curricular — Incremento 1
+
+Sistema cliente-servidor web local: **Node.js (Express) + React (Vite) + PostgreSQL**.
+Módulos de este incremento: Login/Usuarios, Carreras y Materias, con Menú Principal y manual contextual con **F1** en todas las pantallas. «Gestión de Mallas» y «Consulta de Mallas» quedan como vistas en construcción (las tablas ya existen en la BD).
+
+## Requisitos (una sola vez)
+1. **Node.js 18 o superior** — https://nodejs.org
+2. **PostgreSQL 13 o superior** instalado y con el servicio activo (incluye la extensión `pgcrypto`, que viene en la instalación estándar).
+3. Conexión a internet solo la primera vez (para descargar dependencias).
+
+## Ejecutar sin abrir ningún IDE
+- **Windows:** doble clic en `iniciar_sistema.bat`
+- **Linux / macOS:** `./iniciar_sistema.sh` (si hace falta: `chmod +x iniciar_sistema.sh`)
+
+El lanzador: crea `backend/.env` si falta, instala dependencias si faltan, compila el frontend la primera vez, **crea la base de datos y carga `database/database.sql` si está vacía**, levanta el servidor y abre el navegador en http://localhost:3000. Para detener el sistema, cierre la ventana de consola (o Ctrl+C).
+
+### Configuración de la base de datos
+Edite `backend/.env` (se genera copiando `.env.example`). Por defecto: usuario `postgres`, contraseña `postgres`, base `malla_curricular`. **Ajuste `DB_PASSWORD` a la contraseña que definió al instalar PostgreSQL.** Si prefiere crear la BD a mano: `psql -U postgres -f database/database.sql` sobre una base vacía.
+
+## Usuarios de prueba
+| Usuario | Contraseña | Rol |
+|---|---|---|
+| `admin` | `admin123` | Administrador (todo, incluido Usuarios) |
+| `coordinador` | `coord123` | Coordinador (ABM de Carreras y Materias) |
+| `consulta` | `consulta123` | Consulta (solo lectura) |
+
+## Estructura
+```
+malla-curricular/
+├── iniciar_sistema.bat / .sh
+├── README.md
+├── database/database.sql          # tablas, restricciones y datos semilla
+├── backend/
+│   ├── .env.example, package.json
+│   └── src/
+│       ├── server.js              # Express + sirve el frontend compilado
+│       ├── config/                # db.js (pool), initDb.js (crea BD y carga SQL)
+│       ├── middlewares/           # auth (JWT, roles), errorHandler
+│       └── modules/
+│           ├── crud.js            # fábrica de controladores/rutas CRUD
+│           ├── auth/  usuarios/  carreras/  materias/
+│           └── mallas/            # stub Incremento 2 (501)
+└── frontend/
+    ├── index.html, vite.config.js, package.json
+    └── src/
+        ├── main.jsx, App.jsx, api.js, context.jsx, styles.css
+        ├── manuals.js             # manuales de usuario por pantalla (F1)
+        ├── components/            # CrudPage.jsx (ABM genérico), HelpLayer.jsx (F1)
+        └── pages/                 # Login, MainMenu, Usuarios, Carreras, Materias, EnConstruccion
+```
+
+## API REST (prefijo `/api`, JWT en `Authorization: Bearer …`)
+- `POST /auth/login`, `GET /auth/me`
+- `/usuarios` (solo administrador), `/carreras`, `/materias`: `GET ?q=&estado=…`, `GET /:id`, `POST`, `PUT /:id`, `DELETE /:id`
+  (escritura de carreras/materias: administrador y coordinador)
+
+## Notas
+- Si cambia el código del frontend, borre la carpeta `frontend/dist` para que el lanzador lo recompile. Para desarrollo: `npm run dev` en `frontend/` (proxy a :3000).
+- Cambie `JWT_SECRET` y las contraseñas de prueba antes de un uso real.
+- El puerto por defecto es 3000 (variable `PORT`).
