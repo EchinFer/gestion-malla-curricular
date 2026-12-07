@@ -5,7 +5,7 @@ const MODULES = [
   { to: '/usuarios', t: 'Usuarios', d: 'Cuentas del sistema, roles y estados.', roles: ['administrador'] },
   { to: '/carreras', t: 'Carreras', d: 'Carreras universitarias, facultades y títulos.' },
   { to: '/materias', t: 'Materias', d: 'Asignaturas con carga horaria y créditos.' },
-  { to: '/mallas/gestion', t: 'Gestión de Mallas', d: 'Armar la malla por semestres y correlatividades.', roles: ['administrador', 'coordinador'], soon: true },
+  { to: '/mallas/gestion', t: 'Gestión de Mallas', d: 'Armar la malla por semestres y correlatividades.', roles: ['administrador', 'coordinador'] },
   { to: '/mallas/consulta', t: 'Consulta de Mallas', d: 'Ver la malla vigente de cada carrera.', soon: true },
 ];
 

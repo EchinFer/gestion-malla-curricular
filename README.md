@@ -1,7 +1,7 @@
-# Software de Gestión de Malla Curricular — Incremento 1
+# Software de Gestión de Malla Curricular - Incremento 2
 
 Sistema cliente-servidor web local: **Node.js (Express) + React (Vite) + PostgreSQL**.
-Módulos de este incremento: Login/Usuarios, Carreras y Materias, con Menú Principal y manual contextual con **F1** en todas las pantallas. «Gestión de Mallas» y «Consulta de Mallas» quedan como vistas en construcción (las tablas ya existen en la BD).
+El sistema incluye Login/Usuarios, Carreras, Materias y Gestión de Mallas, con menú principal y manual contextual con **F1**. La pantalla independiente Consulta de Mallas corresponde al Incremento 3.
 
 ## Requisitos (una sola vez)
 1. **Node.js 18 o superior** — https://nodejs.org
@@ -21,7 +21,7 @@ Edite `backend/.env` (se genera copiando `.env.example`). Por defecto: usuario `
 | Usuario | Contraseña | Rol |
 |---|---|---|
 | `admin` | `admin123` | Administrador (todo, incluido Usuarios) |
-| `coordinador` | `coord123` | Coordinador (ABM de Carreras y Materias) |
+| `coordinador` | `coord123` | Coordinador (ABM de Carreras, Materias y Mallas) |
 | `consulta` | `consulta123` | Consulta (solo lectura) |
 
 ## Estructura
@@ -39,20 +39,23 @@ malla-curricular/
 │       └── modules/
 │           ├── crud.js            # fábrica de controladores/rutas CRUD
 │           ├── auth/  usuarios/  carreras/  materias/
-│           └── mallas/            # stub Incremento 2 (501)
+│           └── mallas/            # gestión de planes, semestres y correlatividades
 └── frontend/
     ├── index.html, vite.config.js, package.json
     └── src/
         ├── main.jsx, App.jsx, api.js, context.jsx, styles.css
         ├── manuals.js             # manuales de usuario por pantalla (F1)
         ├── components/            # CrudPage.jsx (ABM genérico), HelpLayer.jsx (F1)
-        └── pages/                 # Login, MainMenu, Usuarios, Carreras, Materias, EnConstruccion
+        └── pages/                 # pantallas de acceso, menú y gestión
 ```
 
 ## API REST (prefijo `/api`, JWT en `Authorization: Bearer …`)
 - `POST /auth/login`, `GET /auth/me`
 - `/usuarios` (solo administrador), `/carreras`, `/materias`: `GET ?q=&estado=…`, `GET /:id`, `POST`, `PUT /:id`, `DELETE /:id`
   (escritura de carreras/materias: administrador y coordinador)
+- `/mallas`: `GET`, `GET /:id`, `POST`, `PUT /:id`, `DELETE /:id`
+  (administrador y coordinador). El alta y la edición guardan el plan completo
+  junto con sus materias y correlatividades.
 
 ## Notas
 - Si cambia el código del frontend, borre la carpeta `frontend/dist` para que el lanzador lo recompile. Para desarrollo: `npm run dev` en `frontend/` (proxy a :3000).

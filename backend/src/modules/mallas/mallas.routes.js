@@ -1,8 +1,13 @@
-// Incremento 2: Gestión y Consulta de Mallas (tablas ya creadas en database.sql).
 const router = require('express').Router();
-const { authenticate } = require('../../middlewares/auth');
+const { authenticate, authorize } = require('../../middlewares/auth');
+const { wrap } = require('../crud');
+const mallas = require('./mallas.controller');
 
-router.use(authenticate);
-router.all('*', (req, res) => res.status(501).json({ message: 'Módulo en construcción (Incremento 2)' }));
+router.use(authenticate, authorize('administrador', 'coordinador'));
+router.get('/', wrap(mallas.list));
+router.get('/:id', wrap(mallas.detail));
+router.post('/', wrap(mallas.create));
+router.put('/:id', wrap(mallas.update));
+router.delete('/:id', wrap(mallas.remove));
 
 module.exports = router;

@@ -44,8 +44,8 @@ export const MANUALS = {
     intro: 'El Menú Principal reúne los módulos a los que su rol tiene acceso.',
     secciones: [
       { t: 'Navegar entre módulos', p: [
-        'Haga clic en la tarjeta del módulo que desea abrir: Usuarios, Carreras o Materias.',
-        'Los módulos «Gestión de Mallas» y «Consulta de Mallas» están en construcción y se habilitarán en el siguiente incremento.',
+        'Haga clic en la tarjeta del módulo que desea abrir.',
+        'Gestión de Mallas está disponible para Administrador y Coordinador. Consulta de Mallas corresponde al Incremento 3.',
         'El módulo Usuarios solo lo ve el rol Administrador.',
         'Desde cualquier módulo, el botón «← Menú» lo devuelve a esta pantalla.' ] },
       { t: 'Cerrar sesión', p: ['Presione «Salir» en la barra superior.'] },
@@ -58,16 +58,18 @@ export const MANUALS = {
   materias: crud('materia', 'Materias', 'código, nombre, carga horaria (horas), créditos académicos, tipo (Obligatoria u Optativa) y estado', 'Los roles Administrador y Coordinador pueden modificar; el rol Consulta solo puede consultar.'),
   'mallas-gestion': {
     titulo: 'Manual de Usuario: Gestión de Mallas Curriculares',
-    intro: 'Este módulo está en construcción y se habilitará en el Incremento 2.',
+    intro: 'Cree y mantenga los planes de estudio por carrera. Acceso para Administrador y Coordinador.',
     secciones: [
-      { t: 'Qué permitirá', p: ['Armar la malla de una carrera asignando materias a semestres y definiendo sus correlatividades (prerrequisitos).'] },
-      { t: 'Ahora', p: ['Use «← Menú» para volver. Las carreras y materias ya se pueden cargar desde sus módulos.'] },
+      { t: 'Alta', p: ['Presione «Nueva malla» y elija la carrera. Ingrese el nombre, el año de vigencia y, si corresponde, la resolución.', 'Seleccione una materia y un semestre, y presione «Agregar materia». Repita para completar el plan.'] },
+      { t: 'Correlatividades', p: ['Seleccione una materia y un prerrequisito que ya esté en la malla en un semestre anterior. Presione «Agregar correlatividad» y luego «Guardar malla».'] },
+      { t: 'Consulta y modificación', p: ['Filtre por carrera. Use «Ver» para revisar el plan o «Editar» para cambiar sus datos, semestres y correlatividades. Guarde al terminar.'] },
+      { t: 'Eliminación', p: ['Presione «Eliminar» y confirme. Se borran las asignaciones y correlatividades de esa malla. Los registros de Carreras y Materias se conservan.'] },
       ATAJOS,
     ],
   },
   'mallas-consulta': {
     titulo: 'Manual de Usuario: Consulta de Mallas',
-    intro: 'Este módulo está en construcción y se habilitará en el Incremento 2.',
+    intro: 'Este módulo está en construcción y se habilitará en el Incremento 3.',
     secciones: [
       { t: 'Qué permitirá', p: ['Consultar la malla vigente de cada carrera, semestre por semestre, con sus correlatividades.'] },
       { t: 'Ahora', p: ['Use «← Menú» para volver al Menú Principal.'] },

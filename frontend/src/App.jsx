@@ -6,6 +6,7 @@ import MainMenu from './pages/MainMenu.jsx';
 import Usuarios from './pages/Usuarios.jsx';
 import Carreras from './pages/Carreras.jsx';
 import Materias from './pages/Materias.jsx';
+import Mallas from './pages/Mallas.jsx';
 import EnConstruccion from './pages/EnConstruccion.jsx';
 
 const ROL = { administrador: 'Administrador', coordinador: 'Coordinador', consulta: 'Consulta' };
@@ -50,7 +51,7 @@ export default function App() {
           <Route path="/usuarios" element={<Usuarios />} />
         </Route>
         <Route element={<Private roles={['administrador', 'coordinador']} />}>
-          <Route path="/mallas/gestion" element={<EnConstruccion title="Gestión de Mallas Curriculares" />} />
+          <Route path="/mallas/gestion" element={<Mallas />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
