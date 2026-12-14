@@ -6,7 +6,7 @@ const MODULES = [
   { to: '/carreras', t: 'Carreras', d: 'Carreras universitarias, facultades y títulos.' },
   { to: '/materias', t: 'Materias', d: 'Asignaturas con carga horaria y créditos.' },
   { to: '/mallas/gestion', t: 'Gestión de Mallas', d: 'Armar la malla por semestres y correlatividades.', roles: ['administrador', 'coordinador'] },
-  { to: '/mallas/consulta', t: 'Consulta de Mallas', d: 'Ver la malla vigente de cada carrera.', soon: true },
+  { to: '/mallas/consulta', t: 'Consulta de Mallas', d: 'Consultar planes de estudio por carrera y semestre.' },
 ];
 
 export default function MainMenu() {
@@ -18,10 +18,9 @@ export default function MainMenu() {
       <p className="muted">Elija un módulo para comenzar.</p>
       <div className="menu-grid">
         {visibles.map((m) => (
-          <Link key={m.to} to={m.to} className={`menu-card ${m.soon ? 'soon' : ''}`}>
+          <Link key={m.to} to={m.to} className="menu-card">
             <h3>{m.t}</h3>
             <p>{m.d}</p>
-            {m.soon && <span className="badge warn">En construcción</span>}
           </Link>
         ))}
       </div>

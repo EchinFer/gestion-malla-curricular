@@ -1,7 +1,7 @@
-# Software de Gestión de Malla Curricular - Incremento 2
+# Software de Gestión de Malla Curricular
 
 Sistema cliente-servidor web local: **Node.js (Express) + React (Vite) + PostgreSQL**.
-El sistema incluye Login/Usuarios, Carreras, Materias y Gestión de Mallas, con menú principal y manual contextual con **F1**. La pantalla independiente Consulta de Mallas corresponde al Incremento 3.
+El sistema incluye Login/Usuarios, Carreras, Materias, Gestión de Mallas y Consulta de Mallas, con menú principal y manual contextual con **F1**.
 
 ## Requisitos (una sola vez)
 1. **Node.js 18 o superior** — https://nodejs.org
@@ -56,6 +56,7 @@ malla-curricular/
 - `/mallas`: `GET`, `GET /:id`, `POST`, `PUT /:id`, `DELETE /:id`
   (administrador y coordinador). El alta y la edición guardan el plan completo
   junto con sus materias y correlatividades.
+- `GET /mallas/consulta` y `GET /mallas/consulta/:id`: consulta de planes y su detalle por semestre para los tres roles autenticados.
 
 ## Notas
 - Si cambia el código del frontend, borre la carpeta `frontend/dist` para que el lanzador lo recompile. Para desarrollo: `npm run dev` en `frontend/` (proxy a :3000).

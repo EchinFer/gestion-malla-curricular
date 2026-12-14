@@ -45,7 +45,7 @@ export const MANUALS = {
     secciones: [
       { t: 'Navegar entre módulos', p: [
         'Haga clic en la tarjeta del módulo que desea abrir.',
-        'Gestión de Mallas está disponible para Administrador y Coordinador. Consulta de Mallas corresponde al Incremento 3.',
+        'Gestión de Mallas está disponible para Administrador y Coordinador. Consulta de Mallas permite revisar los planes con cualquier cuenta autenticada.',
         'El módulo Usuarios solo lo ve el rol Administrador.',
         'Desde cualquier módulo, el botón «← Menú» lo devuelve a esta pantalla.' ] },
       { t: 'Cerrar sesión', p: ['Presione «Salir» en la barra superior.'] },
@@ -69,10 +69,11 @@ export const MANUALS = {
   },
   'mallas-consulta': {
     titulo: 'Manual de Usuario: Consulta de Mallas',
-    intro: 'Este módulo está en construcción y se habilitará en el Incremento 3.',
+    intro: 'Consulte los planes de estudio por carrera, vigencia y semestre.',
     secciones: [
-      { t: 'Qué permitirá', p: ['Consultar la malla vigente de cada carrera, semestre por semestre, con sus correlatividades.'] },
-      { t: 'Ahora', p: ['Use «← Menú» para volver al Menú Principal.'] },
+      { t: 'Elegir una malla', p: ['Seleccione una carrera. El sistema elige el plan vigente más reciente, si existe. Puede seleccionar otro año o una malla histórica en «Plan de estudio».'] },
+      { t: 'Revisar materias y prerrequisitos', p: ['Use «Semestre» para filtrar las materias. Cada fila muestra el código, tipo, créditos, carga horaria y prerrequisitos.'] },
+      { t: 'Cambiar un plan', p: ['Los roles Administrador y Coordinador pueden editar los planes desde Gestión de Mallas, en el Menú Principal.'] },
       ATAJOS,
     ],
   },

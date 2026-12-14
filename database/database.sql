@@ -91,3 +91,26 @@ INSERT INTO materias (codigo, nombre, carga_horaria, creditos, tipo, estado) VAL
  ('MOV401', 'Programación para Dispositivos Móviles', 60, 4, 'Optativa', 'Activa'),
  ('ETI301', 'Ética Profesional',                   30, 2, 'Obligatoria', 'Activa'),
  ('HIS101', 'Historia del Pensamiento',            30, 2, 'Optativa',    'Inactiva');
+
+-- Plan de ejemplo para la demostración académica.
+WITH plan AS (
+  INSERT INTO mallas_curriculares (carrera_id,nombre,anio_vigencia,estado)
+    SELECT id,'Plan de demostración · Informática',2026,'Vigente'
+      FROM carreras WHERE codigo='INF'
+       AND NOT EXISTS (SELECT 1 FROM mallas_curriculares)
+    ON CONFLICT (carrera_id,anio_vigencia) DO NOTHING
+    RETURNING id
+), subjects AS (
+  INSERT INTO malla_detalle (malla_id,materia_id,semestre)
+    SELECT p.id,m.id,v.semestre FROM plan p
+    CROSS JOIN (VALUES ('MAT101',1),('PRO101',1),('MAT102',2),('PRO102',2),('BDD201',3)) v(codigo,semestre)
+    JOIN materias m ON m.codigo=v.codigo
+  RETURNING malla_id,materia_id
+)
+INSERT INTO correlatividades (malla_id,materia_id,prerrequisito_id)
+  SELECT p.id,m.id,a.id FROM plan p
+  CROSS JOIN (VALUES ('MAT102','MAT101'),('PRO102','PRO101'),('BDD201','PRO102')) v(materia,prerrequisito)
+  JOIN materias m ON m.codigo=v.materia
+  JOIN materias a ON a.codigo=v.prerrequisito
+  JOIN subjects sm ON sm.malla_id=p.id AND sm.materia_id=m.id
+  JOIN subjects sa ON sa.malla_id=p.id AND sa.materia_id=a.id;
